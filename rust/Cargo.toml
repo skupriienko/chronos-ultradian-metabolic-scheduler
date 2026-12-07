@@ -1,0 +1,10 @@
+[package]
+name = "chronos_ultradian_core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Safe pure-std Rust parity core for chronos-ultradian-metabolic-scheduler"
+
+[lib]
+name = "chronos_ultradian_core"
+path = "src/lib.rs"

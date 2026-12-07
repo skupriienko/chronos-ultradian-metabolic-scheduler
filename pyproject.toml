@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chronos-ultradian-metabolic-scheduler"
+version = "0.1.0"
+description = "OSS MIT Chronobiology & Ultradian Metabolic Scheduler: Chronos Chronotype Matcher, 90/20 ATP Block Packer, Hormesis Stress Calibrator, Aequilibrium Burnout Controller, and Biorhythmic Code Risk Scorer."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+authors = [
+    { name = "TOKQOR Systems" }
+]
+keywords = ["chronos", "ultradian", "chronotype", "metabolic", "hormesis", "burnout", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Rust",
+]
+
+[project.scripts]
+chronos-ultradian-metabolic-scheduler = "chronos_ultradian_metabolic_scheduler.cli:main"
+chronos-ultradian-metabolic-scheduler-mcp = "chronos_ultradian_metabolic_scheduler.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
