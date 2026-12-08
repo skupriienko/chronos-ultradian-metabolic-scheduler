@@ -1,4 +1,4 @@
-"""Data models for chronos-ultradian-metabolic-scheduler."""
+"""Data models for ultradian."""
 
 from __future__ import annotations
 

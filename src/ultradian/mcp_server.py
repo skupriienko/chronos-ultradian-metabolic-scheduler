@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for chronos-ultradian-metabolic-scheduler."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for ultradian."""
 
 from __future__ import annotations
 
@@ -16,8 +16,8 @@ from .engine import (
 from .license_guard import check_license_status
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
-SERVER_NAME = "chronos-ultradian-metabolic-scheduler-mcp"
-SERVER_VERSION = "0.1.0"
+SERVER_NAME = "ultradian-mcp"
+SERVER_VERSION = "0.1.1"
 MAX_PAYLOAD_BYTES = 4 * 1024 * 1024  # 4 MiB payload guard
 
 TOOLS: list[dict[str, Any]] = [

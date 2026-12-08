@@ -1,4 +1,4 @@
-"""CLI entrypoint for chronos-ultradian-metabolic-scheduler."""
+"""CLI entrypoint for ultradian."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from .license_guard import check_license_status
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="chronos-ultradian-metabolic-scheduler",
+        prog="ultradian",
         description="Chronobiology & Ultradian Metabolic Scheduler",
     )
     sub = parser.add_subparsers(dest="command", required=True)

@@ -3,15 +3,15 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "chronos-ultradian-metabolic-scheduler"
-version = "0.1.0"
-description = "OSS MIT Chronobiology & Ultradian Metabolic Scheduler: Chronos Chronotype Matcher, 90/20 ATP Block Packer, Hormesis Stress Calibrator, Aequilibrium Burnout Controller, and Biorhythmic Code Risk Scorer."
+name = "ultradian"
+version = "0.1.1"
+description = "Prevent cognitive burnout and late-night defect spikes with chronotype task matching, 90/20 ATP ultradian block packing, Hormesis stress-recovery calibration, and circadian commit risk scoring."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
 dependencies = []
 authors = [
-    { name = "TOKQOR Systems" }
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
 ]
 keywords = ["chronos", "ultradian", "chronotype", "metabolic", "hormesis", "burnout", "mcp"]
 classifiers = [
@@ -24,8 +24,8 @@ classifiers = [
 ]
 
 [project.scripts]
-chronos-ultradian-metabolic-scheduler = "chronos_ultradian_metabolic_scheduler.cli:main"
-chronos-ultradian-metabolic-scheduler-mcp = "chronos_ultradian_metabolic_scheduler.mcp_server:main"
+ultradian = "ultradian.cli:main"
+ultradian-mcp = "ultradian.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -50,6 +50,10 @@ warn_unused_configs = true
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/chronos-ultradian-metabolic-scheduler"
+Repository = "https://github.com/skupriienko/ultradian"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/chronos-ultradian-metabolic-scheduler/issues"
+Issues = "https://github.com/skupriienko/ultradian/issues"
+
+[tool.mutmut]
+paths_to_mutate = ["src/ultradian"]
+tests_dir = ["tests"]

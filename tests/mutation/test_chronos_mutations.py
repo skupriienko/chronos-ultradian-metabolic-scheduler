@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from chronos_ultradian_metabolic_scheduler.engine import (
+from ultradian.engine import (
     aequilibrium_burnout_risk,
     biorhythmic_commit_risk,
     calibrate_hormesis,

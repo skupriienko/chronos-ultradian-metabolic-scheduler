@@ -1,73 +1,108 @@
-# chronos-ultradian-metabolic-scheduler
+# ultradian
 
-[![CI](https://github.com/skupriienko/chronos-ultradian-metabolic-scheduler/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/chronos-ultradian-metabolic-scheduler/actions/workflows/ci.yml)
-![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
-![Safe Rust](https://img.shields.io/badge/rust-forbid(unsafe__code)-orange.svg)
-![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
-![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-purple.svg)
-![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
-[![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-teal.svg)](https://skupriienko.github.io/#ai-lab)
+![Version](https://img.shields.io/badge/version-0.1.1-blue.svg) [![CI](https://github.com/skupriienko/ultradian/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/ultradian/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg) ![Rust Core](https://img.shields.io/badge/rust-pure%20safe%20core-orange.svg)
 
-> Zero-dependency Chronobiology & Ultradian Metabolic Scheduler: Chronos chronotype matcher, 90/20 ATP block packer, Hormesis stress calibrator, Aequilibrium burnout controller, and Biorhythmic commit risk scorer with Pure Safe Rust core.
-
-## Why It Exists
-
-Scheduling deep analytical work against biological troughs or packing back-to-back sessions without ultradian recovery degrades output and spikes defect rates. `chronos-ultradian-metabolic-scheduler` models chronotype energy curves, 90/20-minute cognitive ATP blocks, hormetic stress zones, burnout homeostasis, and circadian commit risk.
-
-## First-Principles Architecture
-
-- **`engine.py` & `models.py`**:
-  - `match_chronotype_slot` & `chronotype_energy_score` — Chronotype (`lark`, `owl`, `third_bird`) peak/trough task-type matcher.
-  - `pack_ultradian_schedule` — Cognitive ATP budget and `90/20` ultradian work/recovery block packer.
-  - `calibrate_hormesis` — Progressive stress-recovery zone calibrator.
-  - `aequilibrium_burnout_risk` — Burnout homeostasis controller.
-  - `biorhythmic_commit_risk` — Circadian commit defect-risk scorer.
-- **`rust/`**: `#![forbid(unsafe_code)]` Pure Safe Rust parity core.
-- **`cli.py` & `mcp_server.py`**: 6 CLI subcommands (`match-chronotype`, `pack-ultradian`, `hormesis`, `aequilibrium`, `biorhythm-risk`, `license`) and 6 MCP tools.
+Scheduling deep engineering work during circadian troughs and ignoring ultradian recovery drives burnout and late-night defect spikes. `ultradian` pairs chronotype task matching, 90/20 ATP block packing, Hormesis stress calibration, and circadian commit defect risk scoring with a Pure Safe Rust core.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/chronos-ultradian-metabolic-scheduler.git"
-
-# Optional: build the Pure Safe Rust worker core
-cargo build --release --manifest-path rust/Cargo.toml
+pip install -e . --no-build-isolation --no-deps
 ```
 
-## CLI Quickstart
+Optional Pure Safe Rust core build (falls back to exact-parity pure Python automatically):
 
 ```bash
-chronos-ultradian-metabolic-scheduler match-chronotype --chronotype lark --hour 9 --task deep_work
-chronos-ultradian-metabolic-scheduler biorhythm-risk --hour 2 --fatigue 0.8
+cargo build --manifest-path rust/Cargo.toml --release
 ```
 
-## Python API Quickstart
+## Verified Quickstart
+
+### Python API (`examples/quickstart.py`)
 
 ```python
-from chronos_ultradian_metabolic_scheduler import (
+"""Quickstart example for ultradian."""
+from ultradian import (
     aequilibrium_burnout_risk,
+    biorhythmic_commit_risk,
+    calibrate_hormesis,
     match_chronotype_slot,
+    pack_ultradian_schedule,
 )
 
-slot = match_chronotype_slot(chronotype="lark", hour=9, task_type="deep_work")
-burnout = aequilibrium_burnout_risk(weekly_hours=52, recovery_hours=10)
+
+def main() -> None:
+    slot = match_chronotype_slot("lark", hour=9, task_type="deep_work")
+    assert slot.energy_score > 0.0
+
+    sched = pack_ultradian_schedule([
+        {"id": "t1", "atp_cost": 40, "priority": 10},
+        {"id": "t2", "atp_cost": 45, "priority": 8},
+    ], atp_budget=100)
+    assert "t1" in sched.packed_task_ids
+
+    zone = calibrate_hormesis(stress=55.0, recovery=50.0)
+    assert isinstance(zone, str)
+
+    burnout = aequilibrium_burnout_risk(load=60.0, sleep_hours=7.5, debt=15.0)
+    commit_risk = biorhythmic_commit_risk("lark", hour=23, loc_delta=450)
+    assert 0.0 <= burnout <= 100.0 and 0.0 <= commit_risk <= 1.0
+    print("ultradian quickstart passed:", slot.recommended, zone)
+
+
+if __name__ == "__main__":
+    main()
 ```
 
-## MCP Server Configuration
+Run the verified example:
 
-Add `chronos-ultradian-metabolic-scheduler-mcp` (`protocolVersion: 2026-07-28`) to any stdio-compatible MCP client:
+```bash
+python examples/quickstart.py
+```
+
+### CLI
+
+```bash
+ultradian --help
+```
+
+Available subcommands: `match-chronotype`, `pack-ultradian`, `hormesis`, `aequilibrium`, `biorhythm-risk`, `license`
+
+### MCP Server (Stdio JSON-RPC 2.0)
 
 ```json
 {
   "mcpServers": {
-    "chronos-ultradian-metabolic-scheduler": {
-      "command": "chronos-ultradian-metabolic-scheduler-mcp",
+    "ultradian": {
+      "command": "ultradian-mcp",
       "args": []
     }
   }
 }
 ```
 
+## Technical Architecture & Specialist Reference
+
+Full technical specification: [docs/spec.md](docs/spec.md)
+
+- `engine.py` — `match_chronotype_slot`, `pack_ultradian_schedule`, `calibrate_hormesis`, `aequilibrium_burnout_risk`, `biorhythmic_commit_risk`.
+- `rust/` — Pure Safe Rust core (`chronos_ultradian_core`) with exact Python fallback parity.
+
+### Verification
+
+```bash
+pytest -q
+cargo test --manifest-path rust/Cargo.toml -q
+```
+
+## When NOT to Use
+
+Do not use `ultradian` as a medical diagnostic device or clinical sleep-disorder tracker.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
+
 ## License
 
-Released under the **MIT** License. See [`LICENSE`](LICENSE) for full terms.
+Licensed under **MIT**. See [LICENSE](LICENSE) for details.

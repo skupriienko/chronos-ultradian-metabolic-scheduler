@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from chronos_ultradian_metabolic_scheduler.engine import pack_ultradian_schedule
-from chronos_ultradian_metabolic_scheduler.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
+from ultradian.engine import pack_ultradian_schedule
+from ultradian.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
 
 
 def test_fuzz_empty_and_malformed_tasks() -> None:

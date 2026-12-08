@@ -1,4 +1,4 @@
-"""Open-source MIT license status helper for chronos-ultradian-metabolic-scheduler."""
+"""Open-source MIT license status helper for ultradian."""
 
 from __future__ import annotations
 

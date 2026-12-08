@@ -6,8 +6,8 @@ import io
 import json
 from pathlib import Path
 
-from chronos_ultradian_metabolic_scheduler.cli import main as cli_main
-from chronos_ultradian_metabolic_scheduler.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from ultradian.cli import main as cli_main
+from ultradian.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def test_integration_cli_end_to_end(tmp_path: Path) -> None:

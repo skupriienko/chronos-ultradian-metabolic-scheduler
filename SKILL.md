@@ -1,9 +1,9 @@
 ---
-name: chronos-ultradian-metabolic-scheduler
+name: ultradian
 description: OSS MIT Chronobiology & Ultradian Metabolic Scheduler combining Chronos chronotype matching, 90/20 ATP block packing, Hormesis stress calibration, Aequilibrium burnout homeostasis, and Biorhythmic Code defect-risk scoring.
 ---
 
-# chronos-ultradian-metabolic-scheduler
+# ultradian
 
 Optimize cognitive scheduling, ATP energy budgets, and circadian code quality with a pure-std `#![forbid(unsafe_code)]` Rust core and zero-dependency Python fallback.
 
@@ -11,22 +11,22 @@ Optimize cognitive scheduling, ATP energy budgets, and circadian code quality wi
 
 ```bash
 # Match chronotype peak/trough to task type at hour 0..23
-chronos-ultradian-metabolic-scheduler match-chronotype --chronotype lark --hour 9 --task deep_work
+ultradian match-chronotype --chronotype lark --hour 9 --task deep_work
 
 # Pack tasks into 90/20 ultradian blocks with cognitive ATP budget
-chronos-ultradian-metabolic-scheduler pack-ultradian tasks.json --atp-budget 100
+ultradian pack-ultradian tasks.json --atp-budget 100
 
 # Calibrate Hormesis stress-recovery zone
-chronos-ultradian-metabolic-scheduler hormesis --stress 65 --recovery 70
+ultradian hormesis --stress 65 --recovery 70
 
 # Evaluate Aequilibrium burnout homeostasis
-chronos-ultradian-metabolic-scheduler aequilibrium --load 80 --sleep-hours 7.5 --debt 20
+ultradian aequilibrium --load 80 --sleep-hours 7.5 --debt 20
 
 # Score circadian commit defect risk
-chronos-ultradian-metabolic-scheduler biorhythm-risk --chronotype lark --hour 2 --loc 350
+ultradian biorhythm-risk --chronotype lark --hour 2 --loc 350
 
 # Start MCP stdio JSON-RPC 2.0 server (protocol 2026-07-28)
-chronos-ultradian-metabolic-scheduler-mcp
+ultradian-mcp
 ```
 
 ## MCP Tools (`2026-07-28`)
